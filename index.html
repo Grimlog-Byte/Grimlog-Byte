@@ -139,7 +139,7 @@
         <p class="my-role">Game Design, Programming &amp; Narrative</p>
         <div class="actions">
           <a class="button" href="https://store.steampowered.com/app/3333380/Dungeon_Hotpot/" target="_blank" rel="noopener"><span aria-hidden="true">↗</span> Check on Steam</a>
-          <button class="button outline" type="button" data-case="case-dungeon-hotpot"><span aria-hidden="true">↗</span> What I Do</button>
+          <button class="button outline" type="button" data-case="case-dungeon-hotpot">What I Did</button>
         </div>
       </div>
     </article>
@@ -153,7 +153,7 @@
         <p class="my-role">Level Design, Programming &amp; Technical Art</p>
         <div class="actions">
           <a class="button" href="https://store.steampowered.com/app/2579680/House_of_Everlast/" target="_blank" rel="noopener"><span aria-hidden="true">↗</span> Check on Steam</a>
-          <button class="button outline" type="button" data-case="case-house-of-everlast"><span aria-hidden="true">↗</span> What I Do</button>
+          <button class="button outline" type="button" data-case="case-house-of-everlast">What I Did</button>
         </div>
       </div>
     </article>
@@ -259,6 +259,31 @@
     if (link) link.classList.toggle('active', e.isIntersecting);
   }), { rootMargin: '-45% 0px -55%' });
   document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+
+  // Slide content in as it scrolls into view; it resets once it is back below the screen.
+  // The huge top margin makes everything above the screen count as already seen.
+  const slides = {
+    up: '.section-head, .bio, .role, .contact-links',
+    left: '.hero figure, .date, .project:not(.flip) > .frame, .flip .project-info',
+    right: '.intro, .portrait, .flip > .frame, .project:not(.flip) .project-info'
+  };
+  const show = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('shown');
+  }), { rootMargin: '99999px 0px -12%' });
+  const reset = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) e.target.classList.remove('shown');
+  }), { rootMargin: '99999px 0px 0px' });
+  for (const from in slides) document.querySelectorAll(slides[from]).forEach(el => {
+    el.classList.add('reveal', from);
+    show.observe(el);
+    reset.observe(el);
+  });
+
+  // Stars beside the photo twinkle each time it scrolls into view
+  new IntersectionObserver(([e]) => {
+    if (e.intersectionRatio >= .6) e.target.classList.add('twinkle');
+    else if (!e.isIntersecting) e.target.classList.remove('twinkle');
+  }, { threshold: [0, .6] }).observe(document.querySelector('.portrait'));
 </script>
 </body>
 </html>

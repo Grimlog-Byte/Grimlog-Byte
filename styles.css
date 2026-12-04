@@ -202,11 +202,23 @@ footer a { color: var(--gold); }
   .thumbs li { width: calc(50% - 8px); }
 }
 
+/* Slide-in on scroll (classes are added by the script, so nothing hides without it) */
+main { overflow-x: clip; }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; translate: 0 48px; transition: opacity .8s, translate .9s cubic-bezier(.2, .7, .2, 1); }
+  .reveal.left { translate: -72px 0; }
+  .reveal.right { translate: 72px 0; }
+  .reveal.shown { opacity: 1; translate: none; }
+}
+
 /* Interactions */
 .button span, .contact-links span { transition: transform .25s; }
 .button { transition: background-color .2s, color .2s, box-shadow .2s, transform .2s; }
 .button:active { transform: scale(.97); }
 .nav nav a.active { color: var(--gold); }
+.twinkle .star-solid { animation: twinkle 1.4s .5s cubic-bezier(.4, 0, .2, 1); }
+.twinkle .star-outline { animation: twinkle 1.4s .8s cubic-bezier(.4, 0, .2, 1) reverse; }
+@keyframes twinkle { 50% { transform: rotate(90deg) scale(1.35); } to { transform: rotate(180deg); } }
 
 @media (hover: hover) and (pointer: fine) {
   .frame img { transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
