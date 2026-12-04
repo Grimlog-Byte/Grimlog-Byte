@@ -119,6 +119,44 @@ html:has(.case[open]) { overflow: hidden; }
 .did li > span { flex: none; width: 40px; }
 .did h4 { margin: 0 0 4px; color: var(--gold); font: 20px/1.45 var(--display); opacity: 1; }
 
+.did ol > li > div { flex: 1; min-width: 0; }
+
+/* Case decisions: list on the left, selected text on the right */
+.selector { display: grid; grid-template-columns: 300px 1fr; gap: 40px; margin-top: 8px; }
+.tabs button { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 13px 0; border: 0; border-bottom: 1px solid var(--border); background: none; color: rgb(255 254 222 / .45); font: 24px/1.1 var(--display); text-align: left; cursor: pointer; transition: color .2s; }
+.tabs button:hover { color: var(--cream); }
+.tabs button[aria-selected=true] { color: var(--gold); }
+.panels { display: grid; align-content: start; padding-top: 13px; color: rgb(255 254 222 / .85); }
+.panels > div { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .3s; }
+.panels > .on { visibility: visible; opacity: 1; }
+.panels ul { display: grid; gap: 8px; }
+.panels .more { margin-top: 12px; }
+.did .panels li { display: block; position: relative; padding: 0 0 0 28px; border: 0; }
+.panels li::before { content: "—"; position: absolute; left: 0; color: var(--gold-dim); }
+.panels b { color: var(--cream); font-weight: 600; }
+
+/* Screenshot carousel: tall for apps, wide for games */
+.shots { --pad: 40px; width: 100%; min-width: 0; }
+.shots-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.shots-head .eyebrow { margin: 0; color: var(--gold); }
+.shots-nav { display: flex; gap: 8px; }
+.shots-nav button { width: 40px; height: 40px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: none; color: var(--gold); font: 18px/1 var(--body); cursor: pointer; transition: opacity .2s, border-color .2s; }
+.shots-nav button:hover { border-color: var(--gold); }
+.shots-nav button:disabled { opacity: .3; cursor: default; }
+.track { display: flex; gap: 16px; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: var(--pad); scrollbar-width: none; scroll-behavior: smooth; }
+.track::-webkit-scrollbar { display: none; }
+.track li { flex: none; scroll-snap-align: start; }
+.shot { display: block; overflow: hidden; margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.shot img { width: 100%; height: 100%; object-fit: cover; }
+.tall .shot { width: 260px; aspect-ratio: 402 / 874; border-radius: 28px; }
+.wide .shot { width: 560px; aspect-ratio: 16 / 9; border-radius: 12px; }
+.shot.placeholder { background: var(--border); cursor: default; }
+.lightbox { width: 100vw; max-width: none; height: 100dvh; max-height: none; padding: 0; border: 0; background: none; cursor: zoom-out; }
+.lightbox[open] { display: grid; place-items: center; }
+.lightbox::backdrop { background: rgb(0 0 0 / .92); }
+.lightbox img { max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); border-radius: 12px; }
+.lightbox .case-close { position: fixed; top: 16px; right: 16px; margin: 0; }
+
 /* Projects */
 .project { display: flex; align-items: center; gap: 48px; margin-top: calc(160 * var(--u)); }
 .section-head + .project { margin-top: calc(80 * var(--u)); }
@@ -190,6 +228,11 @@ footer a { color: var(--gold); }
   .case-body { gap: 24px; padding: 28px 20px 32px; }
   .case h2 { font-size: 36px; }
   .did li { gap: 8px; }
+  .selector { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .tabs button { font-size: 20px; }
+  .shots { --pad: 20px; }
+  .tall .shot { width: 200px; border-radius: 22px; }
+  .wide .shot { width: min(300px, 78vw); }
   .did li > span { width: 32px; padding-top: 5px; }
 
   .contact h2 { font-size: clamp(44px, 14.35vw, 88px); line-height: 1; }
@@ -252,7 +295,7 @@ main { overflow-x: clip; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html, .track { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .frame:hover img, .thumbs button:hover img, .portrait:hover img, .portrait:hover .photo, .button:hover, .button:hover span, .contact-links a:hover span, .timeline > li:hover h3 { transform: none !important; }
 }
