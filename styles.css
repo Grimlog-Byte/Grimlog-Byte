@@ -94,7 +94,7 @@ dt { color: var(--gold-dim); font-weight: 700; white-space: nowrap; }
 .work-header { display: flex; align-items: center; gap: calc(48 * var(--u)); }
 .work-header h3 { font-size: calc(81.83 * var(--u)); font-weight: 400; line-height: 1.5; letter-spacing: -.01em; white-space: nowrap; }
 .side { display: flex; flex: 1 1 0; align-items: center; gap: calc(24 * var(--u)); min-width: 0; }
-.side p { color: var(--gold); font-size: max(13px, calc(30 * var(--u))); letter-spacing: -.01em; white-space: nowrap; }
+.side p { line-height: 1.5; color: var(--gold); font-size: max(13px, calc(30 * var(--u))); letter-spacing: -.01em; white-space: nowrap; }
 .line { flex: 1 1 0; width: 0; min-width: 0; height: max(1px, calc(2.5 * var(--u))); }
 .logo-dh { position: relative; flex: none; overflow: hidden; width: calc(185 * var(--u)); height: calc(103.5 * var(--u)); }
 .logo-dh img { position: absolute; left: -14.18%; top: -70.8%; width: 135.26%; height: 241.67%; max-width: none; }
@@ -117,48 +117,61 @@ address a:hover { color: var(--gold); }
 .email { width: calc(24 * var(--u)); height: calc(24 * var(--u)); margin: calc(4 * var(--u)); }
 .instagram { width: calc(42 * var(--u)); height: calc(42 * var(--u)); }
 
-/* Phones and small tablets: one column, readable type */
-@media (max-width: 900px) {
-  main { gap: 96px; padding-bottom: 96px; }
-  section.hero, section.project, section.work, section.contact { min-height: 0; }
-  .art { --u: min(.8px, calc(100vw / 960)); }
+/* Tablets and phones: the 1040px "Mobile" frame in Figma, scaled to the window */
+@media (max-width: 1040px) {
+  :root { --u: calc(100vw / 1040); }
 
-  .heading { font-size: clamp(32px, 8.5vw, 48px); }
-  .label { font-size: 16px; }
-  h1 { font-size: clamp(38px, 10.5vw, 64px); line-height: 1.05; }
-  .hero { gap: clamp(72px, 20vw, 150px); padding-top: clamp(130px, 36vw, 270px); }
-  .hero-text { gap: 12px; }
+  .art-dh { --w: 494; --h: 328; --x: -760; --y: -322.56; --iw: 2041; --ih: 1057; --mask: url("assets/dungeon-hotpot-mask-mobile.svg"); --mx: 483.1; --my: 45.66; --mw: 1047.8; --mh: 881.8; }
+  .art-contact { --w: 635; --h: 459; --x: -240; --y: -198.29; --iw: 1636; --ih: 920; --mask: url("assets/contact-mask-mobile.svg"); --mx: 10.2; --my: -31.52; --mw: 1094.6; --mh: 918.6; }
 
-  .about { flex-direction: column; gap: 40px; padding: 0 24px; }
-  .portrait { --u: .55px; }
-  .about-text { width: 100%; max-width: 600px; }
-  .about-text p { font-size: 17px; letter-spacing: .02em; text-align: left; }
+  .about { flex-direction: column; gap: calc(37 * var(--u)); }
+  .portrait { --u: calc(100vw / 1040 * .6886); }
 
-  section.project, section.contact { flex-direction: column; justify-content: flex-start; gap: clamp(72px, 20vw, 150px); padding: clamp(50px, 16vw, 130px) 24px 0; }
-  .project-info { gap: 28px; width: 100%; max-width: 600px; font-size: 17px; }
-  .copy h3 { font-size: 34px; }
+  .project { flex-direction: column; justify-content: center; }
+  .project-info { align-items: center; }
+  .copy h3 { text-align: center; }
+  .details { justify-content: space-between; width: 100%; }
+  .details > div { align-items: center; }
+
+  .work-header { flex-direction: column; }
+  .work-header h3 { font-size: calc(64 * var(--u)); }
+  .side { flex: none; }
+  .line { display: none; }
+  .cards { flex-direction: column; align-items: center; gap: calc(80 * var(--u)); }
+
+  .contact { flex-direction: column; justify-content: flex-start; padding: 0; }
+}
+
+/* Phones: same layout, but text, photo and screenshots stop shrinking at a readable size */
+@media (max-width: 640px) {
+  .heading { font-size: max(calc(64.24 * var(--u)), min(8.5vw, 32px)); }
+  .label { font-size: 14px; }
+  h1 { font-size: max(calc(80.85 * var(--u)), min(10.5vw, 38px)); }
+
+  .about { gap: 24px; }
+  .portrait { --u: max(.39px, calc(100vw / 1040 * .6886)); }
+  .about-text, .project-info { width: calc(100% - 48px); font-size: 16px; }
+  .about-text p { font-size: 16px; letter-spacing: .03em; text-align: left; }
+
+  .project { padding: 0; }
+  .project-info { gap: 24px; }
+  .copy h3 { font-size: 32px; }
   .copy p { text-align: left; }
-  .details { flex-wrap: wrap; gap: 20px 32px; }
-  .details > div { gap: 4px; }
-  .logos { --u: .7px; min-height: 30px; }
-  .button { width: 100%; max-width: 320px; height: 48px; font-size: 16px; }
+  .details { flex-wrap: wrap; gap: 16px 10px; font-size: min(15px, 4vw); }
+  .logos { --u: .5px; min-height: 24px; }
+  .button { width: 210px; height: 44px; }
 
   .work { gap: 40px; padding: 0 24px; }
-  .work-header { flex-direction: column; gap: 8px; }
-  .work-header h3 { font-size: 44px; }
-  .side { flex: none; }
+  .work-header { gap: 12px; }
+  .work-header h3 { font-size: 36px; }
   .side p { font-size: 17px; }
-  .line { display: none; }
-  .logo-dh, .logo-hoe { --u: .8px; }
-  .cards { flex-direction: column; align-items: center; gap: 56px; }
-  .card { width: 100%; max-width: 562px; font-size: 17px; }
-  .shot { border-radius: 16px; }
+  .logo-dh, .logo-hoe { --u: .65px; }
+  .cards { gap: 56px; }
+  .card { width: 100%; font-size: 16px; }
+  .shot { border-radius: 15px; }
   .icon { width: 45px; height: 36px; margin: 24px 0 8px; }
-  .cards .card p { max-width: 460px; }
+  .cards .card p { max-width: 320px; }
 
-  .contact-text { gap: 20px; }
-  address { flex-wrap: wrap; justify-content: center; gap: 8px 24px; font-size: 17px; }
-  address a { gap: 6px; min-height: 44px; }
-  .email { width: 20px; height: 20px; margin: 0; }
-  .instagram { width: 34px; height: 34px; }
+  address { --u: .61px; flex-wrap: wrap; justify-content: center; gap: 0 16px; font-size: 14px; }
+  address a { min-height: 44px; }
 }
