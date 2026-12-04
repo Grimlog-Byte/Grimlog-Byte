@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Nunito+Sans:ital,wght@1,400&display=swap">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body id="top">
 
@@ -71,11 +71,6 @@
           <h3>UI/UX Designer</h3>
           <p class="org">Apple Developer Academy @ BINUS, Tangerang · Apprenticeship</p>
           <p class="text">Designed UI/UX for various applications, developing user flows, wireframes, and interface designs. Translated user research findings into thoughtful design solutions, addressing user needs and pain points.</p>
-          <dl class="highlights">
-            <div><dt class="label dim">Design</dt><dd>User flows, wireframes, and interface designs</dd></div>
-            <div><dt class="label dim">Research</dt><dd>Findings turned into design solutions</dd></div>
-            <div><dt class="label dim">Published</dt><dd>Casual coffee-serving game with 100+ downloads, ranked #62 in App Store Strategy</dd></div>
-          </dl>
           <h4 class="label">Projects</h4>
           <ul class="thumbs">
             <li><button type="button" data-case="case-erabi"><span class="frame"><img src="assets/case-erabi.webp" alt="" loading="lazy"></span>ERABI</button></li>
@@ -414,11 +409,19 @@
   nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
+  // Pop-up edge fades: is there more content above or below?
+  const edges = d => {
+    d.classList.toggle('above', d.scrollTop > 8);
+    d.classList.toggle('below', d.scrollTop + d.clientHeight < d.scrollHeight - 8);
+  };
+  document.querySelectorAll('.case').forEach(d => d.addEventListener('scroll', () => edges(d)));
+
   // Case study pop-ups: close with the button, Escape, or a click outside
   document.querySelectorAll('[data-case]').forEach(b => b.addEventListener('click', () => {
     const d = document.getElementById(b.dataset.case);
     d.showModal();
     d.scrollTop = 0;
+    edges(d);
   }));
   document.querySelectorAll('.case').forEach(d => d.addEventListener('click', e => {
     if (e.target === d || e.target.closest('.case-close')) d.close();
