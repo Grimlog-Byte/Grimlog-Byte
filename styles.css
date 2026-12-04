@@ -44,7 +44,6 @@ section { width: 100%; max-width: 1920px; }
 .art-dh { --w: 630; --h: 418; --x: -541; --y: -260; --iw: 1827; --ih: 946; --mask: url("assets/dungeon-hotpot-mask.svg"); --mx: 264.1; --my: -16.9; --mw: 1183.8; --mh: 971.8; }
 .art-hoe { --w: 655; --h: 433.82; --x: -457.36; --y: -263.06; --iw: 1605.8; --ih: 917.6; --mask: url("assets/house-of-everlast-mask.svg"); --mx: 239.11; --my: 44.8; --mw: 1091.51; --mh: 870.33; }
 .art-contact { --w: 727; --h: 525.33; --x: -240; --y: -164.83; --iw: 1636; --ih: 920; --mask: url("assets/contact-mask.svg"); --mx: 10.2; --my: -64.97; --mw: 1186.6; --mh: 984.94; }
-.art-hero img, .art-dh img { object-fit: fill; }
 
 /* Text sits above the soft edges of the artwork */
 .hero-text, .project-info, .contact-text { position: relative; z-index: 1; }
