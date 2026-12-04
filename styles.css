@@ -96,8 +96,12 @@ h4 { margin: 40px 0 16px; opacity: .7; }
 .thumbs li { width: 144px; font-size: 14px; font-weight: 500; line-height: 1.43; }
 .thumbs button { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .thumbs .frame { --glow: 80px; }
-.thumbs .frame, .placeholder { display: block; aspect-ratio: 144 / 90; margin-bottom: 8px; border-radius: 4px; }
-.placeholder { background: var(--border); }
+.thumbs .frame::before {
+  content: "↗"; content: "↗" / ""; position: absolute; top: 6px; right: 6px; z-index: 1;
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--gold); color: var(--bg); font: 600 13px/1 var(--body); box-shadow: 0 1px 6px rgb(0 0 0 / .45); transition: transform .25s;
+}
+.thumbs .frame { display: block; aspect-ratio: 144 / 90; margin-bottom: 8px; border-radius: 4px; }
 
 /* Case study pop-up */
 html:has(.case[open]) { overflow: hidden; }
@@ -107,7 +111,6 @@ html:has(.case[open]) { overflow: hidden; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 .case-close { position: sticky; top: 16px; z-index: 1; float: right; width: 44px; height: 44px; margin: 16px 16px -60px 0; padding: 0; border: 0; border-radius: 50%; background: var(--gold); color: var(--bg); font: 24px/1 var(--body); cursor: pointer; transition: background-color .2s; }
 .case-close:hover { background: #ffdfb5; }
-.banner.placeholder { margin: 0; border-radius: 0; }
 .banner { width: 100%; height: auto; aspect-ratio: 1022 / 480; object-fit: cover; }
 .case-body { display: flex; flex-direction: column; align-items: flex-start; gap: 40px; padding: 40px 40px 48px; }
 .case h2 { font-size: 48px; }
@@ -150,7 +153,6 @@ html:has(.case[open]) { overflow: hidden; }
 .shot img { width: 100%; height: 100%; object-fit: cover; }
 .tall .shot { width: 260px; aspect-ratio: 402 / 874; border-radius: 28px; }
 .wide .shot { width: 560px; aspect-ratio: 16 / 9; border-radius: 12px; }
-.shot.placeholder { background: var(--border); cursor: default; }
 .lightbox { width: 100vw; max-width: none; height: 100dvh; max-height: none; padding: 0; border: 0; background: none; cursor: zoom-out; }
 .lightbox[open] { display: grid; place-items: center; }
 .lightbox::backdrop { background: rgb(0 0 0 / .92); }
@@ -269,6 +271,7 @@ main { overflow-x: clip; }
   .frame:hover::after, .thumbs button:hover .frame::after { opacity: 1; }
   .thumbs button { transition: color .2s; }
   .thumbs button:hover { color: var(--gold); }
+  .thumbs button:hover .frame::before { transform: scale(1.2); }
 
   .button:hover { transform: translateY(-2px); }
   .button:not(.outline):hover { box-shadow: 0 6px 24px rgb(255 206 145 / .25); }
