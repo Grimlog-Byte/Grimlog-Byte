@@ -120,7 +120,8 @@ h4 { margin: 40px 0 16px; opacity: .7; }
   background: linear-gradient(90deg, #17181a, #7b7e83 1.4%, #3d3f43 3.6%, #2b2c2f 50%, #3d3f43 96.4%, #7b7e83 98.6%, #17181a);
   box-shadow: 0 0 0 1px rgb(0 0 0 / .55), inset 0 1px 1px rgb(255 255 255 / .25), 0 30px 60px -12px rgb(0 0 0 / .6), 0 10px 24px rgb(0 0 0 / .3);
 }
-.iphone .display { border: calc(var(--w) * .026) solid #050505; border-radius: calc(var(--w) * .145); box-shadow: 0 0 0 1px rgb(255 255 255 / .06); }
+.iphone .display { aspect-ratio: 402 / 874; border: calc(var(--w) * .026) solid #050505; border-radius: calc(var(--w) * .145); box-shadow: 0 0 0 1px rgb(255 255 255 / .06); }
+.iphone .display img { height: 100%; object-fit: cover; object-position: top; }
 .island { position: absolute; top: calc(var(--w) * .024); left: 50%; z-index: 1; width: 31%; height: calc(var(--w) * .088); translate: -50% 0; border-radius: 99px; background: #000; }
 .island::after { content: ""; position: absolute; top: 50%; right: 12%; width: calc(var(--w) * .042); aspect-ratio: 1; translate: 0 -50%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #34446a, #0c1220 55%, #000); }
 .btn { position: absolute; width: calc(var(--w) * .012); background: linear-gradient(90deg, #26272a, #6a6d72, #2e3033); }
