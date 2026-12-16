@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Nunito+Sans:ital,wght@1,400&display=swap">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body id="top">
 
@@ -37,7 +37,7 @@
       <h1>My Journey <em>Of Works.</em></h1>
       <p class="lead">Exploring the intersection of design, technology, and human experiences.</p>
       <div class="actions">
-        <a class="button large" href="#projects"><span aria-hidden="true">↗</span> Explore work</a>
+        <a class="button large" href="#experience"><span aria-hidden="true">↗</span> Explore work</a>
         <a class="button large outline" href="#about"><span aria-hidden="true">↗</span> About me</a>
       </div>
     </div>
@@ -72,11 +72,27 @@
           <p class="org">Apple Developer Academy @ BINUS, Tangerang · Apprenticeship</p>
           <p class="text">Designed UI/UX for various applications, developing user flows, wireframes, and interface designs. Translated user research findings into thoughtful design solutions, addressing user needs and pain points.</p>
           <h4 class="label">Projects</h4>
-          <ul class="thumbs">
-            <li><button type="button" data-case="case-erabi"><span class="frame"><img src="assets/case-erabi.webp" alt="" loading="lazy"></span>ERABI</button></li>
-            <li><button type="button" data-case="case-decido"><span class="frame"><img src="assets/case-decido.webp" alt="" loading="lazy"></span>DECIDO</button></li>
-            <li><button type="button" data-case="case-coffee-shot"><span class="frame"><img src="assets/case-coffee-shot.webp" alt="" loading="lazy"></span>COFFEE SHOT</button></li>
-            <li><button type="button" data-case="case-frigo"><span class="frame"><img src="assets/case-frigo.webp" alt="" loading="lazy"></span>FRIGO</button></li>
+          <ul class="works">
+            <li><button type="button" class="work" data-case="case-frigo" style="--tint: #2c4f6b; --c1: #2f7fd6; --c2: #8ee6d6; --c3: #0e2a4d">
+              <span class="stage iphone" aria-hidden="true"><span class="device"><i class="btn l action"></i><i class="btn l vol-up"></i><i class="btn l vol-down"></i><i class="btn r power"></i><i class="btn r cam"></i><span class="display"><img src="assets/shot-frigo-1.webp" alt="" loading="lazy"><span class="island"></span></span></span></span><span class="go" aria-hidden="true">→</span>
+              <span class="work-title">FRIGO</span>
+              <span class="work-text">Gas-sensor food storage that alerts you before food goes bad.</span>
+            </button></li>
+            <li><button type="button" class="work" data-case="case-decido" style="--tint: #4a2a86; --c1: #5b2bd1; --c2: #e05bd0; --c3: #170f4a">
+              <span class="stage iphone" aria-hidden="true"><span class="device"><i class="btn l action"></i><i class="btn l vol-up"></i><i class="btn l vol-down"></i><i class="btn r power"></i><i class="btn r cam"></i><span class="display"><img src="assets/shot-decido-1.webp" alt="" loading="lazy"><span class="island"></span></span></span></span><span class="go" aria-hidden="true">→</span>
+              <span class="work-title">DECIDO</span>
+              <span class="work-text">Swipe together to find the board game everyone wants to play.</span>
+            </button></li>
+            <li><button type="button" class="work" data-case="case-coffee-shot" style="--tint: #6b4a2c; --c1: #c27a3e; --c2: #8fc46a; --c3: #3a2014">
+              <span class="stage iphone" aria-hidden="true"><span class="device"><i class="btn l action"></i><i class="btn l vol-up"></i><i class="btn l vol-down"></i><i class="btn r power"></i><i class="btn r cam"></i><span class="display"><img src="assets/shot-coffee-1.webp" alt="" loading="lazy"><span class="island"></span></span></span></span><span class="go" aria-hidden="true">→</span>
+              <span class="work-title">COFFEE SHOT</span>
+              <span class="work-text">A slingshot roguelite in a cozy café full of picky animal customers.</span>
+            </button></li>
+            <li><button type="button" class="work" data-case="case-erabi" style="--tint: #2f5d3a; --c1: #1e8a55; --c2: #a6e36f; --c3: #0d3b3f">
+              <span class="stage iphone" aria-hidden="true"><span class="device"><i class="btn l action"></i><i class="btn l vol-up"></i><i class="btn l vol-down"></i><i class="btn r power"></i><i class="btn r cam"></i><span class="display"><img src="assets/shot-erabi-2.webp" alt="" loading="lazy"><span class="island"></span></span></span></span><span class="go" aria-hidden="true">→</span>
+              <span class="work-title">ERABI</span>
+              <span class="work-text">Smart fruit grading and sorting, powered by computer vision and IoT.</span>
+            </button></li>
           </ul>
         </div>
       </li>
@@ -92,9 +108,17 @@
             <div><dt class="label dim">Traction</dt><dd>20,000+ Steam wishlists for Dungeon Hotpot</dd></div>
           </dl>
           <h4 class="label">Projects</h4>
-          <ul class="thumbs">
-            <li><button type="button" data-case="case-dungeon-hotpot"><span class="frame"><img src="assets/dungeon-hotpot.webp" alt="" loading="lazy"></span>Dungeon Hotpot</button></li>
-            <li><button type="button" data-case="case-house-of-everlast"><span class="frame"><img src="assets/house-of-everlast.png" alt="" loading="lazy"></span>House Of Everlast</button></li>
+          <ul class="works">
+            <li><button type="button" class="work" data-case="case-dungeon-hotpot" style="--tint: #7a3f1d">
+              <span class="stage macbook" aria-hidden="true"><span class="device"><span class="lid"><span class="display"><img src="assets/shot-dh-2.webp" alt="" loading="lazy"><span class="notch"></span></span></span><span class="base"></span></span></span><span class="go" aria-hidden="true">→</span>
+              <span class="work-title">Dungeon Hotpot</span>
+              <span class="work-text">Comfort weary adventurers with warm bowls of monster hotpot.</span>
+            </button></li>
+            <li><button type="button" class="work" data-case="case-house-of-everlast" style="--tint: #24503f">
+              <span class="stage macbook" aria-hidden="true"><span class="device"><span class="lid"><span class="display"><img src="assets/shot-hoe-1.webp" alt="" loading="lazy"><span class="notch"></span></span></span><span class="base"></span></span></span><span class="go" aria-hidden="true">→</span>
+              <span class="work-title">House Of Everlast</span>
+              <span class="work-text">A multi-character puzzle platformer about a haunted house and a buried past.</span>
+            </button></li>
           </ul>
         </div>
       </li>
@@ -469,7 +493,7 @@
   });
 
   // Lantern light on images follows the cursor
-  document.querySelectorAll('.frame').forEach(f => f.addEventListener('pointermove', e => {
+  document.querySelectorAll('.frame, .stage').forEach(f => f.addEventListener('pointermove', e => {
     const r = f.getBoundingClientRect();
     f.style.setProperty('--x', e.clientX - r.left + 'px');
     f.style.setProperty('--y', e.clientY - r.top + 'px');
